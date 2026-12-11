@@ -10,6 +10,47 @@ Agente de QA que testa sua aplicação no navegador, como uma pessoa, e devolve 
 
 Roda na sua máquina, com a sua chave da Anthropic. Nada passa por servidor nosso.
 
+## Como é o output
+
+Trecho de uma execução real (resumida), contra o app de [`exemplo/`](exemplo), que tem defeitos de propósito.
+
+**No terminal**, ao vivo: o cenário, o critério que o agente está verificando e cada ação dele.
+
+```
+2 caso(s) · claude-opus-5-5 · estimativa ≈ US$ 0.18 · teto US$ 1.00 (cobrado na sua conta da Anthropic)
+
+▶ Cenário 1/2: login com sucesso (2 critérios)
+    · agente → estilo, digitar, digitar
+    → estilo "button" "Entrar"
+    → digitar "E-mail" "teste@exemplo.com"
+    → digitar "Senha" "{{QA_SENHA}}"
+  ◆ Critério 1/2: Depois do login aparece a mensagem de boas-vindas com o nome do usuário
+    → clicar "button" "Entrar"
+    → esperar "Carregando avisos…" true 10  ✗ Não consegui: locator.waitFor: Timeout 10000ms exceeded.
+    → ver_rede
+    ✓ Critério 1 atendido: "Bem-vindo, Teste!" em /painel
+    ✓ Critério 2 atendido: Link "Sair" na navegação
+  ✓ 1. Depois do login aparece a mensagem de boas-vindas com o nome do usuário
+  ✓ 2. O menu mostra a opção Sair
+  FALHOU · funcional: atende · ux: divergente · técnico: com_erros · ≈ US$ 0.103
+
+▶ Cenário 2/2: senha errada (2 critérios)
+  …
+  passou · funcional: atende · ux: sem_prototipo · técnico: sem_erros · ≈ US$ 0.053
+
+1/2 cenários aprovados · gasto ≈ US$ 0.16
+```
+
+**No relatório** (`relatorio.html`), cada cenário e cada critério de aceite como aprovado ou não aprovado, com o motivo e o vídeo do teste:
+
+![Tabela do relatório: cenários e critérios aprovados ou não, com botão para o vídeo](docs/relatorio-resumo.png)
+
+"Ver detalhes" abre em pop-up o parecer do agente, as divergências com o protótipo, os erros técnicos, a validação do design doc e o passo a passo; "▶ Assistir" abre o vídeo:
+
+![Detalhe de um cenário: critérios com evidência e divergências de UX com severidade](docs/relatorio-detalhe.png)
+
+O mesmo resumo sai em `relatorio.docx` (abre no Word ou no Google Docs) e tudo em `resultado.json`, para integrar com outras ferramentas.
+
 ## Começando
 
 Precisa de Node 22 ou mais novo.
