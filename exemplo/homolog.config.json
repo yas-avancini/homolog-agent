@@ -1,0 +1,12 @@
+{
+  "url": "http://127.0.0.1:3000",
+  "modelo": "claude-opus-5-5",
+  "maxCusto": 1,
+  "segredos": ["QA_SENHA"],
+  "designTecnico": "docs/design-tecnico.md",
+  "marca": {
+    "nome": "QA da Minha Empresa",
+    "cor": "#5b4bd6"
+  },
+  "specs": "specs"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "homolog-agent",
+  "version": "0.1.0",
+  "description": "Agente de QA que testa sua aplicação no navegador: critérios de aceite, UX contra o protótipo e erros técnicos.",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "bin": {
+    "homolog-agent": "bin/homolog-agent.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "homolog": "node bin/homolog-agent.mjs",
+    "exemplo": "node exemplo/servidor.mjs",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "docx": "^9.16.2",
+    "playwright": "1.63.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "vitest": "^4.1.11"
+  }
+}
